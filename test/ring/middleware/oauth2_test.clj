@@ -125,6 +125,7 @@
             expires  (seconds-from-now-to-date 3600)]
         (is (= 302 (:status response)))
         (is (= "/" (get-in response [:headers "Location"])))
+        (is (:recreate (meta (:session response))))
         (is (map? (-> response :session ::oauth2/access-tokens)))
         (is (= "defdef"
                (-> response :session ::oauth2/access-tokens :test :token)))
@@ -224,6 +225,7 @@
             expires  (seconds-from-now-to-date 3600)]
         (is (= 302 (:status response)))
         (is (= "/" (get-in response [:headers "Location"])))
+        (is (:recreate (meta (:session response))))
         (is (map? (-> response :session ::oauth2/access-tokens)))
         (is (= "defdef"
                (-> response :session ::oauth2/access-tokens :test :token)))

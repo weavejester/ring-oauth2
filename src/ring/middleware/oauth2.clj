@@ -159,7 +159,8 @@
   (-> (resp/redirect landing-uri)
       (assoc :session (-> session
                           (assoc-in [::access-tokens id] access-token)
-                          (dissoc ::state ::code-verifier)))))
+                          (dissoc ::state ::code-verifier)
+                          (vary-meta assoc :recreate true)))))
 
 (defn- make-redirect-handler
   [{:keys [state-mismatch-handler no-auth-code-handler]
