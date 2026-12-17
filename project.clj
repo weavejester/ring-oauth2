@@ -4,10 +4,10 @@
   :license {:name "The MIT License"
             :url "http://opensource.org/licenses/MIT"}
   :dependencies [[org.clojure/clojure "1.9.0"]
-                 [cheshire "5.13.0"]
-                 [clj-http "3.13.0"]
+                 [cheshire "6.2.1"]
+                 [clj-http "3.13.1"]
                  [crypto-equality "1.0.1"]
-                 [ring/ring-core "1.12.2"]]
+                 [ring/ring-core "1.15.6"]]
   :profiles
   {:dev {:dependencies [[clj-http-fake "1.0.4"]
-                        [ring/ring-mock "0.4.0"]]}})
+                        [ring/ring-mock "0.6.2"]]}})
