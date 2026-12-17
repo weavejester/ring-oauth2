@@ -48,7 +48,7 @@
               "redirect_uri"  "http://localhost/oauth2/test/callback"
               "scope"         "user project"}
              (dissoc params "state")))
-      (is (re-matches #"[A-Za-z0-9_-]{12}" (params "state")))
+      (is (re-matches #"[A-Za-z0-9_-]{24}" (params "state")))
       (is (= {::oauth2/state (params "state")}
              (:session response)))))
 
@@ -70,7 +70,7 @@
                   "redirect_uri"  "http://localhost/oauth2/test/callback"
                   "scope"         "user project"}
                  (dissoc params "state")))
-          (is (re-matches #"[A-Za-z0-9_-]{12}" (params "state")))
+          (is (re-matches #"[A-Za-z0-9_-]{24}" (params "state")))
           (is (= {::oauth2/state (params "state")}
                  (:session response))))))))
 

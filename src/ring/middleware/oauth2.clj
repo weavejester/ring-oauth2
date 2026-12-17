@@ -50,7 +50,7 @@
        (codec/form-encode (authorize-params profile request state verifier))))
 
 (defn- random-state []
-  (base64url (random/base64 9)))
+  (base64url (random/base64 18)))
 
 (defn- random-code-verifier []
   (base64url (random/base64 63)))
