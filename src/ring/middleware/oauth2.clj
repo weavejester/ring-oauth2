@@ -70,8 +70,9 @@
        (respond response)))))
 
 (defn- state-matches? [request]
-  (= (get-in request [:session ::state])
-     (get-in request [:query-params "state"])))
+  (let [state (get-in request [:session ::state])]
+    (and (some? state)
+         (= state (get-in request [:query-params "state"])))))
 
 (defn- coerce-to-int [n]
   (if (string? n)

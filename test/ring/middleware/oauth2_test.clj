@@ -146,6 +146,25 @@
                 :body    "OAuth2 error: state mismatch"}
                response))))
 
+    (testing "missing state in session and query"
+      (let [request  (-> (mock/request :get "/oauth2/test/callback")
+                         (assoc :session {})
+                         (assoc :query-params {"code" "abcabc"}))
+            response (test-handler request)]
+        (is (= {:status  400
+                :headers {"Content-Type" "text/plain; charset=utf-8"}
+                :body    "OAuth2 error: state mismatch"}
+               response))))
+
+    (testing "missing session"
+      (let [request  (-> (mock/request :get "/oauth2/test/callback")
+                         (assoc :query-params {"code" "abcabc"}))
+            response (test-handler request)]
+        (is (= {:status  400
+                :headers {"Content-Type" "text/plain; charset=utf-8"}
+                :body    "OAuth2 error: state mismatch"}
+               response))))
+
     (testing "custom state mismatched error"
       (let [error    {:status 400, :headers {}, :body "Error!"}
             profile  (assoc test-profile
