@@ -1,6 +1,7 @@
 (ns ring.middleware.oauth2
   (:require [clj-http.client :as http]
             [clojure.string :as str]
+            [crypto.equality :as crypto]
             [crypto.random :as random]
             [ring.util.codec :as codec]
             [ring.util.request :as req]
@@ -70,9 +71,11 @@
        (respond response)))))
 
 (defn- state-matches? [request]
-  (let [state (get-in request [:session ::state])]
-    (and (some? state)
-         (= state (get-in request [:query-params "state"])))))
+  (let [expected (get-in request [:session ::state])
+        actual   (get-in request [:query-params "state"])]
+    (and (string? expected)
+         (string? actual)
+         (crypto/eq? expected actual))))
 
 (defn- coerce-to-int [n]
   (if (string? n)

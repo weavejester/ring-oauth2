@@ -6,6 +6,7 @@
   :dependencies [[org.clojure/clojure "1.9.0"]
                  [cheshire "5.13.0"]
                  [clj-http "3.13.0"]
+                 [crypto-equality "1.0.1"]
                  [ring/ring-core "1.12.2"]]
   :profiles
   {:dev {:dependencies [[clj-http-fake "1.0.4"]

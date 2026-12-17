@@ -165,6 +165,17 @@
                 :body    "OAuth2 error: state mismatch"}
                response))))
 
+    (testing "repeated state parameter"
+      (let [request  (-> (mock/request :get "/oauth2/test/callback")
+                         (assoc :session {::oauth2/state "xyzxyz"})
+                         (assoc :query-params {"code"  "abcabc"
+                                               "state" ["xyzxyz" "xyzxyz"]}))
+            response (test-handler request)]
+        (is (= {:status  400
+                :headers {"Content-Type" "text/plain; charset=utf-8"}
+                :body    "OAuth2 error: state mismatch"}
+               response))))
+
     (testing "custom state mismatched error"
       (let [error    {:status 400, :headers {}, :body "Error!"}
             profile  (assoc test-profile
