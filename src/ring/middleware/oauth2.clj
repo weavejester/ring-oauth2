@@ -13,7 +13,7 @@
            [org.apache.commons.codec.binary Base64]))
 
 (defn- redirect-uri [profile request]
-  (-> (req/request-url request)
+  (-> (req/request-url (dissoc request :query-string))
       (java.net.URI/create)
       (.resolve (:redirect-uri profile))
       str))
