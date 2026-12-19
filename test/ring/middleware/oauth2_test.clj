@@ -99,6 +99,16 @@
     (is (.startsWith ^String location
                      "https://example.com/oauth2/authorize?pid=XXXX&"))))
 
+(deftest test-launch-uri-with-malformed-query
+  (let [request   (-> (mock/request :get "/oauth2/test")
+                      (assoc :query-string "foo=|"))
+        response  (test-handler request)
+        location  (get-in response [:headers "Location"])
+        [_ query] (str/split location #"\?" 2)
+        params    (codec/form-decode query)]
+    (is (= 302 (:status response)))
+    (is (= "http://localhost/oauth2/test/callback" (params "redirect_uri")))))
+
 (def token-response
   {:status 200
    :headers {"Content-Type" "application/json"}
@@ -135,6 +145,19 @@
         (is (= {:foo "bar"}
                (-> response
                    :session ::oauth2/access-tokens :test :extra-data)))))
+
+    (testing "malformed query string"
+      (let [request  (-> (mock/request :get "/oauth2/test/callback")
+                         (assoc :query-string "code=abcabc&state=xyzxyz&foo=|")
+                         (assoc :session {::oauth2/state "xyzxyz"})
+                         (assoc :query-params {"code"  "abcabc"
+                                               "state" "xyzxyz"
+                                               "foo"   "|"}))
+            response (test-handler request)]
+        (is (= 302 (:status response)))
+        (is (= "/" (get-in response [:headers "Location"])))
+        (is (= "defdef"
+               (-> response :session ::oauth2/access-tokens :test :token)))))
 
     (testing "invalid state"
       (let [request  (-> (mock/request :get "/oauth2/test/callback")
